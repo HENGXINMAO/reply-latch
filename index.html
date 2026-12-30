@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Reply Latch · Conversation lab</title>
+    <link rel="stylesheet" href="/lab.css" />
+    <script type="module" src="/lab.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="logo">
+          <svg
+            width="34"
+            height="34"
+            viewBox="0 0 34 34"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect width="34" height="34" rx="10" fill="#2145ae" />
+            <path
+              d="M8 10h12v8H12l-4 4Z"
+              stroke="white"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M15 22h7l4 3V15h-3"
+              stroke="#a7e7f8"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+            /></svg
+          >Reply Latch
+        </div>
+        <span class="sub">Conversation lab</span>
+        <button id="fresh">New thread</button
+        ><button id="demo">Load example</button>
+      </div>
+    </header>
+    <main class="wrap" aria-busy="true">
+      <div class="heading">
+        <div>
+          <div class="kicker" id="thread">Connecting</div>
+          <h1>Reply race</h1>
+        </div>
+        <div class="actions">
+          <button id="refresh">Refresh</button
+          ><button id="save">Export state ↓</button>
+        </div>
+      </div>
+      <div id="notice" role="status" aria-live="polite">
+        Reading the local transcript…
+      </div>
+      <div class="columns">
+        <section class="chat">
+          <div class="section-head">
+            <h2>Conversation</h2>
+            <span class="badge" id="pending"></span>
+          </div>
+          <div class="stats">
+            <div>Received <b id="received"></b></div>
+            <div>Answered through <b id="answered"></b></div>
+          </div>
+          <div id="history" aria-label="Published transcript"></div>
+          <form id="composer">
+            <label for="message">User message</label>
+            <div class="line">
+              <input
+                type="text"
+                id="message"
+                required
+                maxlength="2000"
+                placeholder="Add a correction or question"
+                autocomplete="off"
+              /><button class="primary" id="send">Send ↑</button>
+            </div>
+          </form>
+        </section>
+        <section class="work">
+          <div class="section-head">
+            <h2>Workers</h2>
+            <button id="begin">+ Start worker</button>
+          </div>
+          <div id="drafts"></div>
+        </section>
+      </div>
+      <footer>
+        Worker responses are editable examples. Only posted replies appear in
+        the conversation. Export includes private drafts.
+      </footer>
+    </main>
+  </body>
+</html>
